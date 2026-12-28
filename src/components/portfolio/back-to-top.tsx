@@ -45,7 +45,7 @@ export function BackToTop() {
             window.scrollTo({ top: 0, behavior: "instant" });
           }}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-card text-foreground shadow-lg shadow-black/10 ring-1 ring-border transition-colors hover:text-brand"
+          className="fixed bottom-6 left-4 sm:left-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-card text-foreground shadow-lg shadow-black/10 ring-1 ring-border transition-colors hover:text-brand"
         >
           <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 48 48">
             <circle cx="24" cy="24" r={R} fill="none" stroke="transparent" strokeWidth="3" />
