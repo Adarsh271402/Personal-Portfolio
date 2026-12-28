@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border bg-card/50">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-9 sm:px-6 md:flex-row md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 pt-9 pb-24 sm:px-6 md:flex-row md:justify-between">
         {/* brand */}
         <button onClick={() => go("home")} className="group flex items-center gap-2.5">
           <motion.span
@@ -40,15 +40,19 @@ export function Footer() {
               {link.label}
             </button>
           ))}
-          <motion.button
+          <motion.a
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.9 }}
-            onClick={() => go("home")}
+            href="#home"
+            onClick={(event) => {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }}
             aria-label="Back to top"
             className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brand hover:text-brand"
           >
             <ArrowUp className="h-3.5 w-3.5" />
-          </motion.button>
+          </motion.a>
         </nav>
       </div>
     </footer>

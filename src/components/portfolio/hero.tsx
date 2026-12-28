@@ -11,23 +11,15 @@ import {
   ArrowDown,
   ArrowRight,
   Download,
-  Github,
-  Instagram,
-  Linkedin,
   Sparkles,
-  Twitter,
+  Github, Instagram, Linkedin, Twitter,
 } from "lucide-react";
 import { CodeWindow } from "./code-window";
 import { TypingText } from "./typing-text";
 import { AnimatedCounter } from "./animated-counter";
-import { GITHUB_URL, LINKEDIN_URL, TWITTER_URL, HERO_STATS, MARQUEE_ITEMS } from "@/lib/portfolio-data";
+import { SOCIALS, HERO_STATS, MARQUEE_ITEMS } from "@/lib/portfolio-data";
 
-const socialIcon = {
-  GitHub: Github,
-  LinkedIn: Linkedin,
-  Twitter: Twitter,
-  Instagram: Instagram,
-} as const;
+const socialIcon = { GitHub: Github, LinkedIn: Linkedin, Twitter, Instagram };
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -160,21 +152,24 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.66 }}
             className="mt-8 flex items-center justify-center gap-2.5 lg:justify-start"
           >
-            {Object.entries(socialIcon).map(([name, Icon], i) => (
-              <motion.a
-                key={name}
-                href={name === "GitHub" ? GITHUB_URL : name === "LinkedIn" ? LINKEDIN_URL : name === "Twitter" ? TWITTER_URL : "#contact"}
-                target={name === "GitHub" || name === "LinkedIn" || name === "Twitter" ? "_blank" : undefined}
-                rel={name === "GitHub" || name === "LinkedIn" || name === "Twitter" ? "noreferrer" : undefined}
-                aria-label={name}
-                whileHover={{ y: -5, scale: 1.1, rotate: i % 2 ? 4 : -4 }}
-                whileTap={{ scale: 0.9 }}
-                transition={{ type: "spring", stiffness: 320, damping: 16 }}
-                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand"
-              >
-                <Icon className="h-[17px] w-[17px]" />
-              </motion.a>
-            ))}
+            {SOCIALS.map(({ name, href }, i) => {
+              const Icon = socialIcon[name];
+              return (
+                <motion.a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={name}
+                  whileHover={{ y: -5, scale: 1.1, rotate: i % 2 ? 4 : -4 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 16 }}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand"
+                >
+                  <Icon className="h-[17px] w-[17px]" />
+                </motion.a>
+              );
+            })}
           </motion.div>
 
           {/* Stats */}

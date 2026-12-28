@@ -93,6 +93,7 @@ export const TIMELINE = [
 export const PROJECTS = [
   {
     title: "Task Manager Pro",
+    source: "https://github.com/Adarsh271402/task-manager-pro",
     href: "https://task-manager-pro-p80i.onrender.com/login",
     image: "/portfolio/project-task.png",
     tags: [".NET", "React", "SQL Server"],
@@ -138,8 +139,8 @@ export const SOCIALS = [
   { name: "GitHub", href: GITHUB_URL },
   { name: "LinkedIn", href: LINKEDIN_URL },
   { name: "Twitter", href: TWITTER_URL },
-  { name: "Instagram", href: "https://www.instagram.com/" },
-];
+  { name: "Instagram", href: "https://www.instagram.com/adarsh271402/" },
+] as const;
 
 export const HERO_TYPED = [
   "Full Stack Developer",

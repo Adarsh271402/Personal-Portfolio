@@ -1,24 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { GITHUB_URL, LINKEDIN_URL, TWITTER_URL } from "@/lib/portfolio-data";
+import { SOCIALS } from "@/lib/portfolio-data";
+
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
-  Github,
-  Instagram,
-  Linkedin,
   Loader2,
   Mail,
   MapPin,
   Send,
-  Twitter,
+  Github, Instagram, Linkedin, Twitter,
 } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { useToast } from "@/hooks/use-toast";
 
 type Status = "idle" | "sending" | "sent" | "error";
+
+const socialIcon = { GitHub: Github, LinkedIn: Linkedin, Twitter, Instagram };
 
 export function Contact() {
   const { toast } = useToast();
@@ -261,25 +261,23 @@ export function Contact() {
                   Follow me
                 </p>
                 <div className="mt-3 flex gap-2.5">
-                  {[
-                    { Icon: Github, label: "GitHub", href: GITHUB_URL },
-                    { Icon: Linkedin, label: "LinkedIn", href: LINKEDIN_URL },
-                    { Icon: Twitter, label: "Twitter", href: TWITTER_URL },
-                    { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/" },
-                  ].map(({ Icon, label, href }, i) => (
-                    <motion.a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={label}
-                      whileHover={{ y: -5, scale: 1.1, rotate: i % 2 ? 5 : -5 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background/70 text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </motion.a>
-                  ))}
+                  {SOCIALS.map(({ name: label, href }, i) => {
+                    const Icon = socialIcon[label];
+                    return (
+                      <motion.a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={label}
+                        whileHover={{ y: -5, scale: 1.1, rotate: i % 2 ? 5 : -5 }}
+                        whileTap={{ scale: 0.9 }}
+                        className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background/70 text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand"
+                      >
+                        <Icon className="h-4 w-4" />
+                      </motion.a>
+                    );
+                  })}
                 </div>
               </div>
             </div>

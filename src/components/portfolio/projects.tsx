@@ -24,12 +24,12 @@ export function Projects() {
               description="Some of the projects I've worked on. Each project helped me improve my skills and solve real-world problems."
             />
             <motion.a
-              href={GITHUB_URL}
+              href={GITHUB_URL + "?tab=repositories"}
               target="_blank"
               rel="noreferrer"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="group hidden items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold shadow-sm transition-colors hover:border-brand/50 hover:text-brand sm:inline-flex"
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold shadow-sm transition-colors hover:border-brand/50 hover:text-brand"
             >
               View All Projects
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -47,6 +47,14 @@ export function Projects() {
           {PROJECTS.map((project) => (
             <motion.article
               key={project.title}
+              viewport={{ once: true }}
+              onViewportEnter={project.source ? () => {
+                // Wake the sleeping demo once, only when its card enters view.
+                void fetch(project.href, {
+                  method: "HEAD", mode: "no-cors", credentials: "omit",
+                  referrerPolicy: "no-referrer", cache: "no-store",
+                }).catch(() => {});
+              } : undefined}
               variants={{
                 hidden: { opacity: 0, y: 46, filter: "blur(6px)" },
                 show: {
@@ -114,6 +122,12 @@ export function Projects() {
                   </span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
                 </a>
+                {project.source && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    The demo may take a minute to wake up.{" "}
+                    <a href={project.source} target="_blank" rel="noreferrer" className="underline">View source</a>
+                  </p>
+                )}
               </div>
             </motion.article>
           ))}
