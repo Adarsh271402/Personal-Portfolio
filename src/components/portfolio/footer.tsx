@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUp, Heart } from "lucide-react";
-import { NAV_LINKS } from "@/lib/portfolio-data";
+import { GITHUB_URL, NAV_LINKS } from "@/lib/portfolio-data";
 
 export function Footer() {
   const go = (id: string) =>
@@ -32,13 +32,15 @@ export function Footer() {
 
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           {NAV_LINKS.slice(1).map((link) => (
-            <button
+            <a
               key={link.id}
-              onClick={() => go(link.id)}
-              className="relative text-xs font-medium text-muted-foreground transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-brand after:transition-all after:duration-300 hover:text-foreground hover:after:w-full"
+              href={link.id === "github" ? GITHUB_URL : `#${link.id}`}
+              target={link.id === "github" ? "_blank" : undefined}
+              rel={link.id === "github" ? "noopener noreferrer" : undefined}
+              className="relative inline-flex min-h-11 items-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:underline"
             >
               {link.label}
-            </button>
+            </a>
           ))}
           <motion.a
             whileHover={{ y: -3 }}
