@@ -1,0 +1,5 @@
+:HL["/Personal-Portfolio/_next/static/css/40a5488b86a6a2ab.css","style"]
+:HL["/Personal-Portfolio/_next/static/css/dd5d7f1d554d9f7d.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"cwsGFSfCCff9vIlzM99ON","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
