@@ -215,10 +215,10 @@ export function Contact() {
 
           {/* -------- connect card -------- */}
           <Reveal direction="right" delay={0.12}>
-            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8">
+            <div className="relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8">
               {/* decorative blobs */}
-              <div aria-hidden className="absolute -right-10 -top-10 h-36 w-36 animate-blob bg-brand-soft blur-xl" />
-              <div aria-hidden className="absolute -bottom-12 -left-8 h-32 w-32 animate-blob bg-[#f2ddb9] blur-xl dark:bg-brand-softer" />
+              <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 -z-10 h-36 w-36 animate-blob bg-brand-soft blur-xl" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-12 -left-8 -z-10 h-32 w-32 animate-blob bg-[#f2ddb9] blur-xl dark:bg-brand-softer" />
 
               <motion.div
                 animate={{ y: [0, -8, 0], rotate: [0, 6, 0] }}
