@@ -187,14 +187,14 @@ export function GitHubSection() {
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {TOP_REPOS.map((repo) => (
-                  <li key={repo.name}>
+                  <li key={repo.name} className="flex flex-wrap items-center gap-x-2 rounded-xl border border-border bg-background/60">
                     <motion.a
-                      href={"href" in repo ? repo.href : `${GITHUB_URL}/${repo.name}`}
+                      href={`${GITHUB_URL}/${repo.name}`}
                       target="_blank"
                       rel="noreferrer"
                       whileHover={{ x: 6 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className="group flex items-center gap-3 rounded-xl border border-border bg-background/60 px-4 py-3 transition-colors hover:border-brand/40"
+                      className="group flex min-w-0 flex-auto items-center gap-2 rounded-xl px-3 py-3 transition-colors hover:bg-brand-soft"
                     >
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                         <BookOpen className="h-4 w-4" />
@@ -204,6 +204,17 @@ export function GitHubSection() {
                       </span>
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                     </motion.a>
+                    {repo.href && (
+                      <a
+                        href={repo.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Live demo of ${repo.name}`}
+                        className="ml-auto inline-flex min-h-11 items-center px-3 text-xs font-semibold text-brand hover:underline"
+                      >
+                        Live demo
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

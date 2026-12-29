@@ -87,9 +87,23 @@ export function Navbar() {
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        document.getElementById("menu-toggle")?.focus();
+      }
+    };
+    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -98,10 +112,10 @@ export function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
+      className="fixed inset-x-0 top-0 z-[55] px-3 pt-3 sm:px-5 sm:pt-4"
     >
       <nav
-        className={`mx-auto flex h-16 max-w-6xl items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:px-6 ${
+        className={`relative z-50 mx-auto flex h-16 max-w-6xl items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:px-6 ${
           scrolled
             ? "glass-nav shadow-lg shadow-black/[0.06] ring-1 ring-border"
             : "bg-transparent ring-1 ring-transparent"
@@ -110,7 +124,7 @@ export function Navbar() {
       >
         {/* Logo */}
         <button
-          onClick={() => go("home")}
+          onClick={() => { setOpen(false); go("home"); }}
           className="group flex items-center gap-2.5"
           aria-label="Go to home"
         >
@@ -171,6 +185,7 @@ export function Navbar() {
           {/* Mobile hamburger */}
           <motion.button
             whileTap={{ scale: 0.88 }}
+            id="menu-toggle"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -188,7 +203,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-0 z-40 bg-background/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 h-dvh overflow-y-auto overscroll-contain bg-background/95 pt-24 pb-8 backdrop-blur-xl lg:hidden"
           >
             <motion.ul
               initial="hidden"
@@ -197,7 +212,7 @@ export function Navbar() {
                 hidden: {},
                 show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
               }}
-              className="flex h-full flex-col items-center justify-center gap-2"
+              className="flex min-h-full flex-col items-center justify-center gap-2"
             >
               {NAV_LINKS.map((link) => (
                 <motion.li
@@ -228,6 +243,7 @@ export function Navbar() {
                 className="mt-6"
               >
                 <a
+                  onClick={() => setOpen(false)}
                   href={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/resume.pdf"}
                   download="Adarsh-Gupta-Resume.pdf"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
