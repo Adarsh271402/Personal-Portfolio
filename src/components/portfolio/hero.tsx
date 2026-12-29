@@ -134,7 +134,7 @@ export function Hero() {
             </motion.button>
 
             <motion.a
-              href="/resume.pdf"
+              href={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/resume.pdf"}
               download="Adarsh-Gupta-Resume.pdf"
               whileHover={{ scale: 1.045, y: -2 }}
               whileTap={{ scale: 0.96 }}

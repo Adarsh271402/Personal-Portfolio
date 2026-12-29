@@ -78,12 +78,14 @@ export function GitHubSection() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/github-activity", { signal: controller.signal })
+    fetch("https://api.github.com/users/" + GITHUB_STATS.username, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("GitHub activity request failed");
-        return response.json() as Promise<GitHubActivity>;
+        return response.json() as Promise<{ public_repos: number; followers: number; following: number }>;
       })
-      .then(setActivity)
+      .then(({ public_repos, followers, following }) =>
+        setActivity({ repos: public_repos, followers, following })
+      )
       .catch((error) => {
         if (error.name !== "AbortError") console.error("Could not load GitHub activity", error);
       });
@@ -146,7 +148,7 @@ export function GitHubSection() {
                 className="mt-5 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-background/60 py-4"
               >
                 {[
-                  { value: activity?.repos, label: "Total Repositories" },
+                  { value: activity?.repos, label: "Public Repositories" },
                   { value: activity?.followers, label: "Followers" },
                   { value: activity?.following, label: "Following" },
                 ].map((s) => (

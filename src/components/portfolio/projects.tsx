@@ -76,7 +76,7 @@ export function Projects() {
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <Image
-                    src={project.image}
+                    src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + project.image}
                     alt={`${project.title} screenshot`}
                     width={896}
                     height={560}

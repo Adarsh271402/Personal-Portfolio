@@ -158,7 +158,7 @@ export function Navbar() {
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <motion.a
-            href="/resume.pdf"
+            href={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/resume.pdf"}
             download="Adarsh-Gupta-Resume.pdf"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
@@ -228,7 +228,7 @@ export function Navbar() {
                 className="mt-6"
               >
                 <a
-                  href="/resume.pdf"
+                  href={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/resume.pdf"}
                   download="Adarsh-Gupta-Resume.pdf"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
                 >
