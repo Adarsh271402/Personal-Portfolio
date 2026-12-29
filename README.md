@@ -1,9 +1,9 @@
 # Adarsh Gupta — Modern Animated Portfolio
 
 
-[![View Live Portfolio](https://img.shields.io/badge/View_Live_Portfolio-Open_Website-22c55e?style=for-the-badge)](https://adarsh-portfolio-yw1d.netlify.app)
+[![View Live Portfolio](https://img.shields.io/badge/View_Live_Portfolio-Open_Website-22c55e?style=for-the-badge)](https://adarsh271402.github.io/Personal-Portfolio/)
 
-**Live portfolio:** https://adarsh-portfolio-yw1d.netlify.app
+**Live portfolio:** https://adarsh271402.github.io/Personal-Portfolio/
 
 > Contact form: EmailJS sends messages to the inbox configured in your EmailJS template. Configure the public environment variables below before deploying.
 
@@ -158,8 +158,8 @@ pip install reportlab && python scripts/generate_resume.py
 1. Connect your email provider in the EmailJS dashboard and copy the Service ID.
 2. Create an email template. Set **To Email** to your own inbox. Enable **Use Default Email Address** for **From Email**, set **From Name** to `{{name}}`, **Reply To** to `{{email}}`, and **Subject** to `{{subject}}`. Use `{{name}}`, `{{email}}`, `{{subject}}`, and `{{message}}` in the body. The form generates the subject from the sender name. Keep the recipient fixed in the template.
 3. Copy the Template ID and your account Public Key.
-4. Set `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` in `.env` locally and in Netlify environment variables (Builds scope). Never add a private key to these variables.
-5. Add `https://adarsh-portfolio-yw1d.netlify.app` to EmailJS's allowed origins, if origin restrictions are enabled. Redeploy Netlify after configuring the variables.
+4. Set `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` in `.env.local` or the build environment. Never add a private key to these variables.
+5. Add `https://adarsh271402.github.io` to EmailJS's allowed origins, if origin restrictions are enabled. Run `npm run build:pages` after configuring the variables. Publish the contents of `out/`, including `.nojekyll`, at the root of the `gh-pages` branch. GitHub Pages deploys that branch automatically.
 6. Submit a test message from the live form and confirm inbox delivery. This form sends directly through EmailJS; the legacy `/api/contact` SQLite endpoint is unused.
 
 EmailJS REST API documentation: https://www.emailjs.com/docs/rest-api/send/
