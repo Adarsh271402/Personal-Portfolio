@@ -1,5 +1,5 @@
-:HL["/Personal-Portfolio/_next/static/css/40a5488b86a6a2ab.css","style"]
-:HL["/Personal-Portfolio/_next/static/css/db605ecbe85c7208.css","style"]
+:HL["/_next/static/css/529c5445e1eaf661.css","style"]
+:HL["/_next/static/css/db605ecbe85c7208.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"LEDxy3iZuag6U49R4QCEO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WvXoSELeXiFheu3UNSIl5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
