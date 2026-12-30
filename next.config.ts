@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const pages = process.env.GITHUB_PAGES === "true";
-const basePath = pages ? "/Personal-Portfolio" : "";
+const basePath = pages && !process.env.PAGES_CUSTOM_DOMAIN ? "/Personal-Portfolio" : "";
 
 const nextConfig: NextConfig = {
   output: pages ? "export" : "standalone",

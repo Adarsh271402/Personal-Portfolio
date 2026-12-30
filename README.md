@@ -1,9 +1,9 @@
 # Adarsh Gupta — Modern Animated Portfolio
 
 
-[![View Live Portfolio](https://img.shields.io/badge/View_Live_Portfolio-Open_Website-22c55e?style=for-the-badge)](https://adarsh271402.github.io/Personal-Portfolio/)
+[![View Live Portfolio](https://img.shields.io/badge/View_Live_Portfolio-Open_Website-22c55e?style=for-the-badge)](https://adarshgupta.me/)
 
-**Live portfolio:** https://adarsh271402.github.io/Personal-Portfolio/
+**Live portfolio:** https://adarshgupta.me/
 
 > Contact form: EmailJS sends messages to the inbox configured in your EmailJS template. Configure the public environment variables below before deploying.
 
